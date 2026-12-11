@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Kingdom | Explore Wildlife</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f7f0;
+            color: #183524;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: #102b20;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #b7e48b;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #b7e48b;
+        }
+
+        /* HERO */
+
+        .hero {
+            height: 550px;
+            background:
+                linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .55)),
+                url("https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1600") center/cover;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #9bcf62;
+            color: #102b20;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 65px 7%;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 35px;
+            color: #174c30;
+        }
+
+        /* SEARCH */
+
+        .search-area {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .search-area input,
+        .search-area select {
+            padding: 14px;
+            width: 250px;
+            border: 1px solid #b7c9b0;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        /* ANIMAL CARDS */
+
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, .1);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            color: #174c30;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #667568;
+            margin-bottom: 12px;
+        }
+
+        .card-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .card button {
+            background: #174c30;
+            color: white;
+            border: none;
+            padding: 10px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background: #3e8856;
+        }
+
+        .card button.fav {
+            background: #a23b3b;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: #e2eedb;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* CATEGORIES */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .category {
+            background: #174c30;
+            color: white;
+            padding: 30px 15px;
+            text-align: center;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .category:hover {
+            background: #3e8856;
+            transform: scale(1.04);
+        }
+
+        /* FACTS */
+
+        .facts {
+            background: #102b20;
+            color: white;
+            text-align: center;
+        }
+
+        .facts .title {
+            color: #b7e48b;
+        }
+
+        .fact-box {
+            font-size: 22px;
+            line-height: 1.6;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .8);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            color: #174c30;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            line-height: 1.7;
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102b20;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            line-height: 2;
+        }
+
+        @media(max-width:600px) {
+            header {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="logo">🌿 ANIMAL KINGDOM</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#animals">Animals</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+            <a href="#facts">Facts</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+
+    <div class="hero" id="home">
+        <div>
+            <h1>WELCOME TO THE WILD</h1>
+
+            <p>
+                Discover the beauty, diversity and wonders of wildlife.
+            </p>
+
+            <a href="#animals" class="btn">Explore Animals</a>
+        </div>
+    </div>
+
+    <!-- ANIMALS -->
+
+    <section id="animals">
+
+        <h2 class="title">Explore Amazing Animals</h2>
+
+        <div class="search-area">
+
+            <input type="text" id="search" placeholder="🔍 Search animals..." oninput="filterAnimals()">
+
+            <select id="categoryFilter" onchange="filterAnimals()">
+                <option value="All">All Categories</option>
+                <option value="Mammal">Mammals</option>
+                <option value="Bird">Birds</option>
+                <option value="Reptile">Reptiles</option>
+                <option value="Aquatic">Aquatic Animals</option>
+            </select>
+
+            <button class="btn" onclick="showRandomAnimal()">
+                🎲 Random Animal
+            </button>
+
+            <button class="btn" onclick="showFavourites()">
+                ❤️ Favourites
+            </button>
+
+        </div>
+
+        <div class="animal-grid" id="animalGrid"></div>
+
+    </section>
+
+    <!-- CATEGORIES -->
+
+    <section id="categories">
+
+        <h2 class="title">Animal Categories</h2>
+
+        <div class="category-grid">
+
+            <div class="category" onclick="selectCategory('Mammal')">
+                🦁<br><br>Mammals
+            </div>
+
+            <div class="category" onclick="selectCategory('Bird')">
+                🦜<br><br>Birds
+            </div>
+
+            <div class="category" onclick="selectCategory('Reptile')">
+                🐊<br><br>Reptiles
+            </div>
+
+            <div class="category" onclick="selectCategory('Aquatic')">
+                🐬<br><br>Aquatic Animals
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FACTS -->
+
+    <section class="facts" id="facts">
+
+        <h2 class="title">Amazing Animal Facts</h2>
+
+        <div class="fact-box">
+            <p id="factText">
+                Elephants can recognize themselves in mirrors.
+            </p>
+
+            <br>
+
+            <button class="btn" onclick="newFact()">
+                Discover Another Fact
+            </button>
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <h2 class="title">About Animal Kingdom</h2>
+
+        <p>
+            Animal Kingdom is an educational wildlife discovery
+            platform designed to help people learn about animals
+            from around the world. Explore their habitats,
+            characteristics, food habits and fascinating facts.
+            Let's learn about wildlife and protect nature.
+        </p>
+
+    </section>
+
+    <!-- MODAL -->
+
+    <div class="modal" id="modal" onclick="closeOutside(event)">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeModal()">×</span>
+
+            <h2 id="animalName"></h2>
+
+            <p id="animalDetails"></p>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>🌿 ANIMAL KINGDOM</h2>
+
+        <p>Discover | Explore | Protect Wildlife</p>
+
+        <p>© 2026 Animal Kingdom. All Rights Reserved.</p>
+
+    </footer>
+
+    <script>
+
+        // ANIMAL DATABASE
+
+        const animals = [
+
+            {
+                name: "Lion",
+                category: "Mammal",
+                scientific: "Panthera leo",
+                habitat: "African grasslands and savannas",
+                food: "Carnivore",
+                life: "Approximately 10–15 years in the wild",
+                image: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600",
+                description: "The lion is a large wild cat known as the king of the jungle. Lions are social animals that live in groups called prides."
+            },
+
+            {
+                name: "Tiger",
+                category: "Mammal",
+                scientific: "Panthera tigris",
+                habitat: "Forests and grasslands of Asia",
+                food: "Carnivore",
+                life: "Approximately 10–15 years in the wild",
+                image: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=600",
+                description: "The tiger is the largest living cat species. It is famous for its orange coat and black stripes."
+            },
+
+            {
+                name: "Elephant",
+                category: "Mammal",
+                scientific: "Loxodonta africana",
+                habitat: "Forests and grasslands",
+                food: "Herbivore",
+                life: "Approximately 60–70 years",
+                image: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=600",
+                description: "Elephants are the largest land animals. They have long trunks, large ears and excellent memories."
+            },
+
+            {
+                name: "Giraffe",
+                category: "Mammal",
+                scientific: "Giraffa camelopardalis",
+                habitat: "African savannas",
+                food: "Herbivore",
+                life: "Approximately 20–25 years",
+                image: "https://images.unsplash.com/photo-1547721064-da6cfb341d50?w=600",
+                description: "Giraffes are the tallest land animals. Their long necks help them reach leaves high in trees."
+            },
+
+            {
+                name: "Zebra",
+                category: "Mammal",
+                scientific: "Equus quagga",
+                habitat: "African grasslands",
+                food: "Herbivore",
+                life: "Approximately 20–25 years",
+                image: "https://images.unsplash.com/photo-1501706362039-c06b2d715385?w=600",
+                description: "Zebras are known for their distinctive black and white striped coats."
+            },
+
+            {
+                name: "Panda",
+                category: "Mammal",
+                scientific: "Ailuropoda melanoleuca",
+                habitat: "Mountain forests of China",
+                food: "Mostly bamboo",
+                life: "Approximately 15–20 years in the wild",
+                image: "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=600",
+                description: "Giant pandas are famous for their black and white fur. Bamboo makes up most of their diet."
+            },
+
+            {
+                name: "Peacock",
+                category: "Bird",
+                scientific: "Pavo cristatus",
+                habitat: "Forests and open woodland",
+                food: "Seeds, insects and plants",
+                life: "Approximately 15–20 years",
+                image: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600",
+                description: "The Indian peacock is famous for its colourful tail feathers and beautiful courtship display."
+            },
+
+            {
+                name: "Eagle",
+                category: "Bird",
+                scientific: "Aquila chrysaetos",
+                habitat: "Mountains and open landscapes",
+                food: "Carnivore",
+                life: "Varies by species",
+                image: "https://images.unsplash.com/photo-1611689342806-0863700ce1e4?w=600",
+                description: "Eagles are powerful birds of prey with excellent eyesight and strong talons."
+            },
+
+            {
+                name: "Crocodile",
+                category: "Reptile",
+                scientific: "Crocodylus porosus",
+                habitat: "Rivers, wetlands and coastal waters",
+                food: "Carnivore",
+                life: "Several decades",
+                image: "https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=600",
+                description: "Crocodiles are large aquatic reptiles with powerful jaws and strong swimming abilities."
+            },
+
+            {
+                name: "Dolphin",
+                category: "Aquatic",
+                scientific: "Delphinidae family",
+                habitat: "Oceans and some rivers",
+                food: "Fish and squid",
+                life: "Varies by species",
+                image: "https://images.unsplash.com/photo-1607153333879-c174d265f1d2?w=600",
+                description: "Dolphins are intelligent marine mammals known for their communication and social behaviour."
+            },
+
+            {
+                name: "Penguin",
+                category: "Bird",
+                scientific: "Spheniscidae family",
+                habitat: "Southern Hemisphere",
+                food: "Fish and krill",
+                life: "Varies by species",
+                image: "https://images.unsplash.com/photo-1551986782-d0169b3f8fa7?w=600",
+                description: "Penguins are flightless birds that are excellent swimmers."
+            },
+
+            {
+                name: "Kangaroo",
+                category: "Mammal",
+                scientific: "Macropodidae family",
+                habitat: "Australia",
+                food: "Grass and plants",
+                life: "Approximately 6–8 years in the wild for many species",
+                image: "https://images.unsplash.com/photo-1524039696070-8e3c8f3a2f10?w=600",
+                description: "Kangaroos are Australian marsupials famous for their powerful hind legs and hopping movement."
+            }
+
+        ];
+
+        // DISPLAY ANIMALS
+
+        let favourites = [];
+
+        function displayAnimals(list) {
+
+            const grid = document.getElementById("animalGrid");
+
+            grid.innerHTML = "";
+
+            if (list.length === 0) {
+                grid.innerHTML = "<p>No animals found!</p>";
+                return;
+            }
+
+            list.forEach(animal => {
+
+                const isFav = favourites.includes(animal.name);
+
+                grid.innerHTML += `
+
+        <div class="card">
+
+            <img src="${animal.image}"
+            alt="${animal.name}"
+            onerror="this.src='https://placehold.co/600x400?text=Animal'">
+
+            <div class="card-content">
+
+                <h3>${animal.name}</h3>
+
+                <p>📚 ${animal.category}</p>
+
+                <p>🔬 ${animal.scientific}</p>
+
+                <div class="card-buttons">
+
+                    <button onclick="showDetails('${animal.name}')">
+                        View Details
+                    </button>
+
+                    <button class="${isFav ? 'fav' : ''}"
+                    onclick="toggleFavourite('${animal.name}')">
+                        ${isFav ? '❤️' : '♡'}
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+
+            });
+
+        }
+
+        // SEARCH AND FILTER
+
+        function filterAnimals() {
+
+            const search = document
+                .getElementById("search")
+                .value.toLowerCase();
+
+            const category = document
+                .getElementById("categoryFilter")
+                .value;
+
+            const result = animals.filter(animal => {
+
+                return animal.name.toLowerCase().includes(search)
+                    &&
+                    (category === "All" || animal.category === category);
+
+            });
+
+            displayAnimals(result);
+
+        }
+
+        // CATEGORY SELECTION
+
+        function selectCategory(category) {
+
+            document.getElementById("categoryFilter").value = category;
+
+            filterAnimals();
+
+            document.getElementById("animals").scrollIntoView();
+
+        }
+
+        // ANIMAL DETAILS
+
+        function showDetails(name) {
+
+            const animal = animals.find(a => a.name === name);
+
+            document.getElementById("animalName").innerText =
+                "🦁 " + animal.name;
+
+            document.getElementById("animalDetails").innerHTML = `
+
+    <b>Scientific Name:</b> ${animal.scientific}<br><br>
+
+    <b>Category:</b> ${animal.category}<br><br>
+
+    <b>Habitat:</b> ${animal.habitat}<br><br>
+
+    <b>Food:</b> ${animal.food}<br><br>
+
+    <b>Lifespan:</b> ${animal.life}<br><br>
+
+    <b>Description:</b> ${animal.description}
+
+    `;
+
+            document.getElementById("modal").style.display = "flex";
+
+        }
+
+        function closeModal() {
+
+            document.getElementById("modal").style.display = "none";
+
+        }
+
+        function closeOutside(event) {
+
+            if (event.target.id === "modal") {
+                closeModal();
+            }
+
+        }
+
+        // FAVOURITES
+
+        function toggleFavourite(name) {
+
+            if (favourites.includes(name)) {
+
+                favourites = favourites.filter(n => n !== name);
+
+            } else {
+
+                favourites.push(name);
+
+            }
+
+            filterAnimals();
+
+        }
+
+        function showFavourites() {
+
+            document.getElementById("search").value = "";
+
+            document.getElementById("categoryFilter").value = "All";
+
+            displayAnimals(animals.filter(a =>
+                favourites.includes(a.name)
+            ));
+
+            document.getElementById("animals").scrollIntoView();
+
+        }
+
+        // RANDOM ANIMAL
+
+        function showRandomAnimal() {
+
+            const random = animals[
+                Math.floor(Math.random() * animals.length)
+            ];
+
+            showDetails(random.name);
+
+        }
+
+        // ANIMAL FACTS
+
+        const facts = [
+
+            "Elephants can communicate using low-frequency sounds.",
+
+            "A cheetah is the fastest land animal.",
+
+            "Dolphins use sounds to communicate with each other.",
+
+            "Giraffes have very long tongues.",
+
+            "An octopus has three hearts.",
+
+            "Owls can turn their heads up to about 270 degrees.",
+
+            "A group of lions is called a pride."
+
+        ];
+
+        function newFact() {
+
+            const random = Math.floor(Math.random() * facts.length);
+
+            document.getElementById("factText").innerText = facts[random];
+
+        }
+
+        // INITIAL DISPLAY
+
+        displayAnimals(animals);
+
+    </script>
+
+</body>
+
+</html>
